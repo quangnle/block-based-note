@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  .block-editor {
+    @apply min-h-screen p-4;
+  }
+  
+  .block {
+    @apply relative p-2 rounded-lg border border-transparent hover:border-gray-200 transition-colors;
+  }
+  
+  .block-focused {
+    @apply border-blue-300 bg-blue-50;
+  }
+  
+  .block-content {
+    @apply outline-none w-full;
+  }
+  
+  /* Placeholder cho contentEditable */
+  .block-content:empty:before {
+    content: attr(data-placeholder);
+    color: #9ca3af;
+    pointer-events: none;
+    position: absolute;
+  }
+  
+  /* Đảm bảo contentEditable có min-height */
+  .block-content[contenteditable="true"] {
+    min-height: 1.5em;
+  }
+  
+  /* Đảm bảo textarea nhận style đúng */
+  .block-content.text-3xl {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+  
+  .block-content.text-2xl {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+  
+  .block-content.text-xl {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+  
+  .block-content.text-base {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+  
+  .block-content.text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  
+  .block-content.font-bold {
+    font-weight: 700;
+  }
+  
+  .block-content.font-semibold {
+    font-weight: 600;
+  }
+  
+  .block-content.font-medium {
+    font-weight: 500;
+  }
+  
+  .block-content.font-mono {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  
+  .slash-menu {
+    @apply absolute z-50 bg-white border border-gray-200 rounded-lg shadow-lg py-1 min-w-48;
+  }
+  
+  .slash-menu-item {
+    @apply px-3 py-2 hover:bg-gray-100 cursor-pointer flex items-center gap-2;
+  }
+  
+  .slash-menu-item-selected {
+    @apply bg-blue-100 text-blue-700;
+  }
+  
+  .math-modal {
+    @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50;
+  }
+  
+  .math-modal-content {
+    @apply bg-white rounded-lg p-6 w-full max-w-4xl max-h-[80vh] overflow-hidden;
+  }
+  
+  .image-upload-area {
+    @apply border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-gray-400 transition-colors;
+  }
+  
+  /* KaTeX styling */
+  .inline-math {
+    @apply inline-block;
+  }
+  
+  .katex {
+    @apply text-inherit;
+  }
+  
+  .katex-display {
+    @apply my-4;
+  }
+  
+  /* Code block styling */
+  .code-block-container {
+    @apply relative;
+  }
+  
+  .code-block-editing {
+    @apply relative;
+  }
+  
+  .code-block-view {
+    @apply relative;
+  }
+  
+  /* Prism.js theme customization */
+  .prism-theme {
+    @apply bg-gray-800 text-gray-200;
+  }
+  
+  /* Language selector styling */
+  .language-selector {
+    @apply relative inline-block;
+  }
+  
+  .language-selector-button {
+    @apply flex items-center space-x-1 px-2 py-1 text-xs text-gray-400 hover:text-gray-200 transition-colors rounded;
+  }
+  
+  .language-selector-dropdown {
+    @apply absolute top-full left-0 mt-1 bg-gray-700 border border-gray-600 rounded-lg shadow-lg z-50 max-h-60 overflow-y-auto;
+  }
+  
+  .language-selector-item {
+    @apply w-full text-left px-3 py-2 text-sm hover:bg-gray-600 transition-colors;
+  }
+  
+  .language-selector-item-selected {
+    @apply bg-gray-600 text-white;
+  }
+  
+  /* Drag and drop styling */
+  .drop-zone {
+    @apply transition-all duration-200;
+  }
+  
+  .drop-zone-active {
+    @apply h-4 bg-blue-200 border-2 border-blue-400 border-dashed;
+  }
+  
+  .block[draggable="true"] {
+    @apply cursor-grab;
+  }
+  
+  .block[draggable="true"]:active {
+    @apply cursor-grabbing;
+  }
+  
+  .block.dragging {
+    @apply opacity-50 transform rotate-2;
+  }
+} 
